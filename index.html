@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitalife • Purity. Potency. Your Vitality.</title>
+    <meta name="description" content="Vitalife - Premium science-backed supplements for purity, potency, and personalized vitality.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .hero {
+            background-image: linear-gradient(rgba(255,255,255,0.12), rgba(255,255,255,0.12)), 
+                  url('banner.png');
+            background-size: cover;
+            background-position: center;   
+        }
+        .product-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+    </style>
+</head>
+<body class="bg-white text-slate-900">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white/90 backdrop-blur sticky top-0 z-50 border-b">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-x-3">
+                <img src="logo.png" alt="Vitalife Logo" class="h-10 w-auto">
+                <span class="font-semibold text-2xl tracking-tight text-emerald-600">Vitalife</span>
+            </div>
+            
+            <!-- Menu -->
+            <div class="hidden md:flex gap-8 font-medium text-slate-700">
+                <a href="#shop" class="hover:text-emerald-600 transition-colors">Shop</a>
+                <a href="#why" class="hover:text-emerald-600 transition-colors">Science</a>
+                <a href="#categories" class="hover:text-emerald-600 transition-colors">Categories</a>
+            </div>
+            
+            <!-- Icons -->
+            <div class="flex items-center gap-x-4 text-slate-600">
+                <button onclick="showAccountModal()" class="p-2 hover:text-emerald-600 transition-colors">
+                    <i class="fa-solid fa-user text-lg"></i>
+                </button>
+                <button onclick="showCartDrawer()" class="p-2 relative hover:text-emerald-600 transition-colors">
+                    <i class="fa-solid fa-shopping-bag text-lg"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-emerald-600 text-white text-[9px] font-mono w-4 h-4 flex items-center justify-center rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero min-h-[85vh] flex items-center">
+        <div class="max-w-7xl mx-auto px-6 w-full">
+            <div class="max-w-2xl bg-white/80 backdrop-blur-md p-9 rounded-3xl shadow-sm">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 mb-6 leading-[1.05]">
+                    PURITY.<br>POTENCY.<br>YOUR VITALITY.
+                </h1>
+                <p class="text-xl text-slate-700 mb-8">
+                    Discover the new standard in personalized supplement science.
+                </p>
+                <button onclick="document.getElementById('shop').scrollIntoView({ behavior: 'smooth' })" 
+                        class="bg-emerald-600 hover:bg-emerald-700 transition text-white px-8 py-3.5 rounded-2xl font-semibold text-base">
+                    Shop Supplements
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP SECTION -->
+    <section id="shop" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <span class="text-emerald-600 text-xs font-semibold tracking-[2px] uppercase">Signature Collection</span>
+                <h2 class="text-4xl font-bold tracking-tighter">Premium Formulas</h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="products-grid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- WHY VITALIFE -->
+    <section id="why" class="bg-slate-50 py-16 border-t border-b">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-bold tracking-tighter mb-10 text-center">Why Vitalife?</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-8 rounded-3xl">
+                    <div class="text-emerald-600 mb-4"><i class="fa-solid fa-microscope text-3xl"></i></div>
+                    <h3 class="font-semibold text-xl mb-2">Science-Backed</h3>
+                    <p class="text-slate-600 text-sm">Every formula is built on peer-reviewed clinical research.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl">
+                    <div class="text-emerald-600 mb-4"><i class="fa-solid fa-vial text-3xl"></i></div>
+                    <h3 class="font-semibold text-xl mb-2">Third-Party Tested</h3>
+                    <p class="text-slate-600 text-sm">Rigorous testing for purity, potency, and safety.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl">
+                    <div class="text-emerald-600 mb-4"><i class="fa-solid fa-leaf text-3xl"></i></div>
+                    <h3 class="font-semibold text-xl mb-2">Sustainable</h3>
+                    <p class="text-slate-600 text-sm">Carbon-negative operations and ethical sourcing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (kept from previous version) -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-y-10">
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center gap-x-2 mb-4">
+                        <img src="Gemini_Generated_Image_3p612k3p612k3p61.png" alt="Vitalife" class="h-8 w-auto">
+                        <span class="text-white font-semibold text-2xl tracking-tighter">Vitalife</span>
+                    </div>
+                    <p class="text-xs pr-4">Purity. Potency. Your Vitality.</p>
+                </div>
+                
+                <div>
+                    <div class="font-semibold text-white mb-3 text-xs tracking-wider">SHOP</div>
+                    <div class="space-y-1.5 text-xs">
+                        <div>Men's Health</div>
+                        <div>Women's Health</div>
+                        <div>General Wellness</div>
+                        <div>Cognitive</div>
+                        <div>Sleep</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-semibold text-white mb-3 text-xs tracking-wider">COMPANY</div>
+                    <div class="space-y-1.5 text-xs">
+                        <div>Our Science</div>
+                        <div>Journal</div>
+                        <div>Sustainability</div>
+                        <div>Careers</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-semibold text-white mb-3 text-xs tracking-wider">SUPPORT</div>
+                    <div class="space-y-1.5 text-xs">
+                        <div>FAQs</div>
+                        <div>Shipping &amp; Returns</div>
+                        <div>Contact</div>
+                        <div>Track Order</div>
+                    </div>
+                </div>
+                
+                <div class="col-span-2 md:col-span-1">
+                    <div class="font-semibold text-white mb-3 text-xs tracking-wider">TRUST &amp; SECURITY</div>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex items-center gap-x-2"><i class="fa-solid fa-lock text-emerald-500 w-3"></i> <span>256-bit SSL encryption</span></div>
+                        <div class="flex items-center gap-x-2"><i class="fa-solid fa-shield-halved text-emerald-500 w-3"></i> <span>GDPR &amp; CCPA compliant</span></div>
+                    </div>
+                    <div class="mt-6 text-[10px]">© 2026 Vitalife Labs, Inc. All rights reserved.</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "TestoForge Elite", category: "Men's Health", price: 64.99, discount: 20, shortDesc: "Advanced testosterone & vitality support", image: "https://picsum.photos/id/106/600/600" },
+            { id: 2, name: "HormoBalance", category: "Women's Health", price: 49.99, discount: 15, shortDesc: "Hormonal harmony & cycle support", image: "https://picsum.photos/id/1074/600/600" },
+            { id: 3, name: "VitaCore Daily", category: "General Wellness", price: 34.99, discount: 0, shortDesc: "Complete daily micronutrient foundation", image: "https://picsum.photos/id/180/600/600" },
+            { id: 4, name: "NeuroFocus Elite", category: "Cognitive Performance", price: 59.99, discount: 0, shortDesc: "Peak mental performance & focus", image: "https://picsum.photos/id/133/600/600" }
+        ];
+
+        let cart = [];
+        let currentProductId = null;
+        let modalQty = 1;
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+            products.forEach(product => {
+                const discountedPrice = product.discount > 0 ? (product.price * (1 - product.discount / 100)).toFixed(2) : product.price.toFixed(2);
+                const html = `
+                    <div class="product-card bg-white border border-slate-100 rounded-3xl overflow-hidden cursor-pointer" onclick="showProductModal(${product.id})">
+                        <div class="relative">
+                            <img src="${product.image}" class="w-full h-64 object-cover" alt="${product.name}">
+                            ${product.discount > 0 ? `<div class="absolute top-4 right-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-2xl">${product.discount}% OFF</div>` : ''}
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-semibold text-xl">${product.name}</h3>
+                            <p class="text-sm text-slate-500 mt-1">${product.shortDesc}</p>
+                            <div class="flex items-center justify-between mt-4">
+                                <div>
+                                    <span class="text-2xl font-semibold">$${discountedPrice}</span>
+                                    ${product.discount > 0 ? `<span class="line-through text-sm text-slate-400 ml-1">$${product.price}</span>` : ''}
+                                </div>
+                                <button onclick="event.stopImmediatePropagation(); addToCart(${product.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white w-9 h-9 flex items-center justify-center rounded-2xl">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                grid.innerHTML += html;
+            });
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.findIndex(item => item.id === productId);
+            if (existing > -1) cart[existing].quantity += 1;
+            else cart.push({ ...product, quantity: 1 });
+            updateCartCount();
+            showToast(`${product.name} added to cart`);
+        }
+
+        function updateCartCount() {
+            const countEl = document.getElementById('cart-count');
+            const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            countEl.textContent = total;
+            countEl.style.display = total > 0 ? 'flex' : 'none';
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-3xl text-sm shadow-xl z-[999]';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2200);
+        }
+
+        function showProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            currentProductId = productId;
+            modalQty = 1;
+
+            const discountedPrice = product.discount > 0 ? (product.price * (1 - product.discount / 100)).toFixed(2) : product.price.toFixed(2);
+            const originalPrice = product.price.toFixed(2);
+            const savePercent = product.discount;
+
+            let benefitsHTML = '';
+            if (product.benefits && product.benefits.length > 0) {
+                benefitsHTML = product.benefits.map(benefit => `
+                    <div class="flex items-start gap-x-2 text-sm mb-1.5">
+                        <span class="text-emerald-600 mt-0.5">✓</span>
+                        <span>${benefit}</span>
+                    </div>
+                `).join('');
+            }
+
+            const modalHTML = `
+                <div id="modal" onclick="document.getElementById('modal').remove()" class="fixed inset-0 bg-black/70 flex items-center justify-center z-[100] p-4">
+                    <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl w-full max-w-4xl overflow-hidden shadow-2xl">
+                        
+                        <!-- Header -->
+                        <div class="flex justify-between items-center px-8 py-5 border-b">
+                            <div class="font-semibold text-lg">Product Details</div>
+                            <button onclick="document.getElementById('modal').remove()" class="text-3xl leading-none text-slate-400 hover:text-slate-600">×</button>
+                        </div>
+                        
+                        <div class="p-8 grid md:grid-cols-2 gap-10">
+                            
+                            <!-- Left: Image -->
+                            <div>
+                                <img src="${product.image}" class="w-full rounded-3xl shadow-xl border border-slate-100" alt="${product.name}">
+                            </div>
+                            
+                            <!-- Right: Details -->
+                            <div>
+                                <!-- Category Badge -->
+                                <span class="inline-block text-xs font-semibold px-4 py-1 bg-emerald-100 text-emerald-700 rounded-2xl mb-3">${product.category}</span>
+                                
+                                <!-- Name -->
+                                <h2 class="text-4xl font-bold tracking-tight mb-2">${product.name}</h2>
+                                
+                                <!-- Price -->
+                                <div class="flex items-baseline gap-x-3 mb-4">
+                                    <span class="text-4xl font-bold">$${discountedPrice}</span>
+                                    ${product.discount > 0 ? `
+                                        <span class="line-through text-xl text-slate-400">$${originalPrice}</span>
+                                        <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-2xl">SAVE ${savePercent}%</span>
+                                    ` : ''}
+                                </div>
+                                
+                                <!-- Short Description -->
+                                <p class="text-slate-600 mb-6">${product.shortDesc}</p>
+                                
+                                <!-- Key Benefits -->
+                                ${benefitsHTML ? `
+                                <div class="mb-6">
+                                    <div class="uppercase text-xs tracking-[1.5px] font-semibold text-slate-500 mb-3">KEY BENEFITS</div>
+                                    <div>
+                                        ${benefitsHTML}
+                                    </div>
+                                </div>
+                                ` : ''}
+                                
+                                <!-- Ingredients -->
+                                ${product.ingredients ? `
+                                <div class="mb-8">
+                                    <div class="uppercase text-xs tracking-[1.5px] font-semibold text-slate-500 mb-2">INGREDIENTS</div>
+                                    <p class="text-sm text-slate-600">${product.ingredients}</p>
+                                </div>
+                                ` : ''}
+                                
+                                <!-- Quantity + Add to Cart -->
+                                <div class="flex items-center gap-x-4">
+                                    <div class="flex items-center border border-slate-200 rounded-3xl">
+                                        <button onclick="changeModalQty(-1)" class="w-11 h-11 flex items-center justify-center text-xl active:bg-slate-100 rounded-l-3xl">−</button>
+                                        <div id="modal-qty" class="w-9 text-center font-mono text-lg font-medium">1</div>
+                                        <button onclick="changeModalQty(1)" class="w-11 h-11 flex items-center justify-center text-xl active:bg-slate-100 rounded-r-3xl">+</button>
+                                    </div>
+                                    
+                                    <button onclick="addCurrentToCart()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 rounded-2xl text-sm tracking-wider">
+                                        ADD TO CART
+                                    </button>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>`;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function showCartDrawer() {
+            const drawer = document.createElement('div');
+            drawer.className = `fixed inset-0 bg-black/60 z-[90] flex justify-end`;
+            drawer.onclick = () => drawer.remove();
+
+            let itemsHTML = '';
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                itemsHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center p-12">
+                        <i class="fa-solid fa-shopping-bag text-6xl text-slate-200 mb-4"></i>
+                        <div class="font-medium text-lg">Your cart is empty</div>
+                    </div>`;
+            } else {
+                cart.forEach((item, index) => {
+                    const itemPrice = item.discount > 0 ? item.price * (1 - item.discount / 100) : item.price;
+                    const itemTotal = itemPrice * item.quantity;
+                    subtotal += itemTotal;
+
+                    itemsHTML += `
+                        <div class="flex gap-x-4 items-center mb-6">
+                            <div class="w-16 h-16 flex-shrink-0 rounded-2xl overflow-hidden border border-slate-100">
+                                <img src="${item.image}" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="font-semibold text-[15px] leading-tight pr-2">${item.name}</div>
+                                    <button onclick="removeFromCart(${index}, this)" class="text-red-500 hover:text-red-600 text-sm ml-2">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <div class="flex items-center border border-slate-200 rounded-2xl text-sm">
+                                        <button onclick="updateCartQty(${index}, -1, this)" class="px-3 py-1 active:bg-slate-100 rounded-l-2xl">−</button>
+                                        <span class="px-3 font-mono tabular-nums">${item.quantity}</span>
+                                        <button onclick="updateCartQty(${index}, 1, this)" class="px-3 py-1 active:bg-slate-100 rounded-r-2xl">+</button>
+                                    </div>
+                                    <div class="font-semibold tabular-nums text-right">$${itemTotal.toFixed(2)}</div>
+                                </div>
+                            </div>
+                        </div>`;
+                });
+            }
+
+            drawer.innerHTML = `
+                <div onclick="event.stopImmediatePropagation()" class="w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
+                    <div class="px-8 py-6 border-b flex items-center justify-between">
+                        <div class="font-semibold text-xl tracking-tight">Your Cart</div>
+                        <button onclick="this.closest('.fixed').remove()" class="text-3xl text-slate-400 hover:text-slate-600">×</button>
+                    </div>
+                    
+                    <div class="flex-1 overflow-auto p-8 text-sm">
+                        ${itemsHTML}
+                    </div>
+                    
+                    ${cart.length > 0 ? `
+                    <div class="border-t p-8 bg-white">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-600">Subtotal</span>
+                            <span class="font-semibold">$${subtotal.toFixed(2)}</span>
+                        </div>
+                        <div class="flex justify-between text-sm mb-4">
+                            <span class="text-slate-600">Shipping</span>
+                            <span class="font-medium text-emerald-600">FREE</span>
+                        </div>
+                        
+                        <div class="flex justify-between pt-4 border-t text-lg font-semibold">
+                            <span>Total</span>
+                            <span>$${subtotal.toFixed(2)}</span>
+                        </div>
+                        
+                        <button onclick="proceedToCheckout(this)" class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-4 rounded-2xl text-sm tracking-wider">
+                            PROCEED TO CHECKOUT
+                        </button>
+                    </div>` : ''}
+                </div>
+            `;
+            document.body.appendChild(drawer);
+        }
+
+        function updateCartQty(index, delta, btn) {
+            cart[index].quantity = Math.max(1, cart[index].quantity + delta);
+            const drawer = btn.closest('.fixed');
+            if (drawer) drawer.remove();
+            showCartDrawer();
+            updateCartCount();
+        }
+
+        function removeFromCart(index, btn) {
+            cart.splice(index, 1);
+            const drawer = btn.closest('.fixed');
+            if (drawer) drawer.remove();
+            showCartDrawer();
+            updateCartCount();
+        }
+
+        function proceedToCheckout(btn) {
+            const drawer = btn.closest('.fixed');
+            if (drawer) drawer.remove();
+            alert("Thank you! Checkout would open here (demo).");
+        }
+
+        function showAccountModal() { alert("Account would open here (demo)"); }
+
+        function changeModalQty(delta) {
+            modalQty = Math.max(1, modalQty + delta);
+            const qtyEl = document.getElementById('modal-qty');
+            if (qtyEl) qtyEl.textContent = modalQty;
+        }
+
+        function addCurrentToCart() {
+            if (!currentProductId) return;
+            addToCart(currentProductId, modalQty);
+            const modal = document.getElementById('modal');
+            if (modal) modal.remove();
+            modalQty = 1;
+        }
+
+        function initialize() {
+            renderProducts();
+            updateCartCount();
+        }
+        window.onload = initialize;
+    </script>
+</body>
+</html>
